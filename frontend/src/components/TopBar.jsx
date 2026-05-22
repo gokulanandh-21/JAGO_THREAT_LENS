@@ -21,7 +21,7 @@ export default function TopBar() {
       <div className="flex items-center gap-3">
         <span className="text-2xl">🛡️</span>
         <h1 className="text-lg font-heading font-bold text-cyber-neon tracking-wider">
-          THREATLENS<span className="text-gray-400 font-mono text-sm ml-1">SIEM</span>
+          JAGO<span className="text-gray-400 font-mono text-sm ml-1">THREAT LENS</span>
         </h1>
         <span className="ml-3 px-2 py-0.5 text-[10px] font-mono bg-cyber-neon/10 text-cyber-neon border border-cyber-neon/30 rounded">
           v1.0.0

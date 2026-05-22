@@ -20,7 +20,7 @@ def lookup_cve(cve_id: str) -> dict:
             f"{NVD_API_URL}",
             params={"cveId": cve_id.upper()},
             timeout=15,
-            headers={"User-Agent": "ThreatLensSIEM/1.0"}
+            headers={"User-Agent": "JAGOThreatLens/1.0"}
         )
         resp.raise_for_status()
         data = resp.json()

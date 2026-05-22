@@ -1,4 +1,4 @@
-# ThreatLens SIEM
+# JAGO THREAT LENS
 
 **AI-Powered Security Information and Event Management Dashboard**
 
@@ -60,7 +60,7 @@ A production-ready SIEM dashboard that ingests security logs in real-time, detec
 ## Project Structure
 
 ```
-threatlens-siem/
+jago-threat-lens/
 ├── backend/
 │   ├── main.py                 # FastAPI app entry, scheduler
 │   ├── auth.py                 # JWT & password hashing utilities

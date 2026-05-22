@@ -15,7 +15,7 @@ export function useWebSocket(onMessage) {
       const ws = new WebSocket(wsUrl);
 
       ws.onopen = () => {
-        console.log('[ThreatLens] WebSocket connected');
+        console.log('[JAGO] WebSocket connected');
       };
 
       ws.onmessage = (event) => {
@@ -25,23 +25,22 @@ export function useWebSocket(onMessage) {
             onMessageRef.current(data);
           }
         } catch (e) {
-          console.error('[ThreatLens] WS parse error:', e);
+          console.error('[JAGO] WS parse error:', e);
         }
       };
 
       ws.onclose = () => {
-        console.log('[ThreatLens] WebSocket disconnected, reconnecting...');
-        reconnectTimeoutRef.current = setTimeout(connect, 3000);
+        console.log('[JAGO] WebSocket disconnected, reconnecting...');
+        reconnectTimeoutRef.current = setTimeout(connect, 5000);
       };
 
       ws.onerror = (err) => {
-        console.error('[ThreatLens] WebSocket error:', err);
-        ws.close();
+        console.error('[JAGO] WebSocket error:', err);
       };
 
       wsRef.current = ws;
     } catch (e) {
-      console.error('[ThreatLens] WebSocket connection failed:', e);
+      console.error('[JAGO] WebSocket connection failed:', e);
       reconnectTimeoutRef.current = setTimeout(connect, 5000);
     }
   }, []);

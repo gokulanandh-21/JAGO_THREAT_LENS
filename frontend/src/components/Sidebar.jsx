@@ -24,7 +24,7 @@ export default function Sidebar({ activeTab, onNavigate }) {
     <aside className="w-56 h-screen bg-[#0d1220] border-r border-[rgba(0,245,196,0.15)] flex flex-col">
       <div className="flex-1 py-4">
         <div className="px-4 mb-4">
-          <div className="text-xs font-heading font-bold text-cyber-neon tracking-wider">ThreatLens</div>
+          <div className="text-xs font-heading font-bold text-cyber-neon tracking-wider">JAGO THREAT LENS</div>
           <div className="text-[9px] text-gray-600 font-mono">SIEM Dashboard</div>
         </div>
 

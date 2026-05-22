@@ -31,7 +31,7 @@ async def lifespan(app: FastAPI):
     scheduler.shutdown()
 
 app = FastAPI(
-    title="ThreatLens SIEM",
+    title="JAGO THREAT LENS",
     description="AI-Powered Security Information and Event Management Dashboard",
     version="1.0.0",
     lifespan=lifespan,
@@ -128,7 +128,7 @@ scheduler = BackgroundScheduler()
 @app.get("/")
 def root():
     return {
-        "service": "ThreatLens SIEM",
+        "service": "JAGO THREAT LENS",
         "version": "1.0.0",
         "status": "active",
         "endpoints": {

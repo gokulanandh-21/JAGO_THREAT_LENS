@@ -43,7 +43,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-2xl font-heading font-bold text-cyber-neon tracking-wider">
-            ThreatLens SIEM
+            JAGO THREAT LENS
           </h1>
           <p className="text-gray-500 text-xs font-mono mt-1">
             AI-Powered Security Dashboard
@@ -83,7 +83,7 @@ export default function LoginPage() {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className="w-full mt-1 bg-black/40 border border-gray-800 rounded px-3 py-2 text-sm text-gray-200 font-mono focus:outline-none focus:border-cyber-neon/50"
-                placeholder="admin@threatlens.io"
+                placeholder="admin@jagothreatlens.io"
               />
             </div>
           )}
@@ -119,7 +119,7 @@ export default function LoginPage() {
         </form>
 
         <p className="text-center text-[10px] text-gray-700 font-mono mt-4">
-          ThreatLens SIEM v1.0.0
+          JAGO THREAT LENS v1.0.0
         </p>
       </div>
     </div>

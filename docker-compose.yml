@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.backend
-    container_name: threatlens-backend
+    container_name: jago-threatlens-backend
     ports:
       - "8000:8000"
     environment:
@@ -11,14 +11,14 @@ services:
       - JWT_SECRET=change-this-to-a-random-secret
       - JWT_EXPIRE_MINUTES=480
     volumes:
-      - threatlens-data:/app/threatlens.db
+      - jago-threatlens-data:/app/threatlens.db
     restart: unless-stopped
 
   frontend:
     build:
       context: .
       dockerfile: Dockerfile.frontend
-    container_name: threatlens-frontend
+    container_name: jago-threatlens-frontend
     ports:
       - "3000:80"
     depends_on:
@@ -26,4 +26,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  threatlens-data:
+  jago-threatlens-data:

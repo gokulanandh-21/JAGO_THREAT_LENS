@@ -18,7 +18,7 @@ describe('LoginPage', () => {
     renderWithProviders(<LoginPage />);
     expect(screen.getAllByText('Sign In').length).toBe(2);
     expect(screen.getByPlaceholderText('admin')).toBeInTheDocument();
-    expect(screen.getByText('ThreatLens SIEM')).toBeInTheDocument();
+    expect(screen.getByText('JAGO THREAT LENS')).toBeInTheDocument();
   });
 
   it('has register toggle', () => {

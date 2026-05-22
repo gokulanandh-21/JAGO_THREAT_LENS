@@ -1,29 +1,32 @@
 import sys
 import os
+import tempfile
+
+os.environ["DATABASE_URL"] = f"sqlite:///{tempfile.mktemp(suffix='.db')}"
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__))))
 
 import pytest
 from fastapi.testclient import TestClient
 from main import app
-from models import init_db, SessionLocal, User
+from models import init_db, SessionLocal, User, Base, engine
 from auth import get_password_hash
 
 client = TestClient(app)
 
 @pytest.fixture(autouse=True)
 def setup_db():
+    Base.metadata.drop_all(bind=engine)
     init_db()
     db = SessionLocal()
-    existing = db.query(User).filter(User.username == "testadmin").first()
-    if not existing:
-        user = User(
-            username="testadmin",
-            email="test@test.com",
-            hashed_password=get_password_hash("testpass123"),
-            role="admin",
-        )
-        db.add(user)
-        db.commit()
+    user = User(
+        username="testadmin",
+        email="test@test.com",
+        hashed_password=get_password_hash("testpass123"),
+        role="admin",
+    )
+    db.add(user)
+    db.commit()
     db.close()
     yield
 
@@ -69,4 +72,4 @@ def test_me_unauthenticated():
 def test_root():
     res = client.get("/")
     assert res.status_code == 200
-    assert res.json()["service"] == "ThreatLens SIEM"
+    assert res.json()["service"] == "JAGO THREAT LENS"

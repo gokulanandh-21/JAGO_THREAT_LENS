@@ -75,7 +75,7 @@ function Dashboard() {
             <ArchitectureDiagram />
           </section>
           <footer className="text-center text-[10px] text-gray-700 font-mono py-4 border-t border-[rgba(0,245,196,0.15)]">
-            ThreatLens SIEM v1.0.0 — Built by{' '}
+            JAGO THREAT LENS v1.0.0 — Built by{' '}
             <span className="text-cyber-neon">Gokul</span> | MCET Cyber Security
           </footer>
         </main>
